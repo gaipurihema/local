@@ -1,0 +1,92 @@
+[
+  {
+    "id": "rev-yarada-1",
+    "placeId": "yarada-lamp",
+    "placeName": "The Coastal Lamp of Yarada Headland",
+    "author": "Ananya R.",
+    "rating": 5,
+    "comment": "Quiet golden hour views and hearing Satyam Naidu's cliff lamp story made the headland feel magical.",
+    "createdAt": "2026-12-20T17:40:00Z"
+  },
+  {
+    "id": "rev-yarada-2",
+    "placeId": "yarada-lamp",
+    "placeName": "The Coastal Lamp of Yarada Headland",
+    "author": "Karthik V.",
+    "rating": 5,
+    "comment": "Best visited early morning or late afternoon before sunset. Clean shoreline and steep scenic road.",
+    "createdAt": "2026-12-22T08:15:00Z"
+  },
+  {
+    "id": "rev-kurupam-1",
+    "placeId": "kurupam-spice",
+    "placeName": "Kurupam Market Spice Ledger",
+    "author": "Meera S.",
+    "rating": 5,
+    "comment": "The aroma of Guntur chillies and turmeric here is unforgettable. Rao garu's ledger history is genuinely fascinating.",
+    "createdAt": "2026-12-19T10:30:00Z"
+  },
+  {
+    "id": "rev-kurupam-2",
+    "placeId": "kurupam-spice",
+    "placeName": "Kurupam Market Spice Ledger",
+    "author": "Daniel K.",
+    "rating": 4,
+    "comment": "Very lively Old Town lanes! Go before 11 AM or after 3:30 PM for a comfortable walk.",
+    "createdAt": "2026-12-24T15:50:00Z"
+  },
+  {
+    "id": "rev-etikoppaka-1",
+    "placeId": "etikoppaka-craft",
+    "placeName": "Etikoppaka Lacquerware & Ankudu Wood",
+    "author": "Priya N.",
+    "rating": 5,
+    "comment": "Watching natural lac dyes polished with pandanus leaves was the highlight of our Andhra trip.",
+    "createdAt": "2026-12-21T14:20:00Z"
+  },
+  {
+    "id": "rev-kursura-1",
+    "placeId": "ins-kursura",
+    "placeName": "Inside INS Kursura: A Submariner's Log",
+    "author": "Suresh M.",
+    "rating": 5,
+    "comment": "Walking through the real submarine compartments gives chills. Tickets are affordable (~₹70).",
+    "createdAt": "2026-12-23T16:45:00Z"
+  },
+  {
+    "id": "rev-kursura-2",
+    "placeId": "ins-kursura",
+    "placeName": "Inside INS Kursura: A Submariner's Log",
+    "author": "Neha P.",
+    "rating": 4,
+    "comment": "Great naval museum right on RK Beach. Pair it with sunset and evening snacks outside.",
+    "createdAt": "2026-12-25T17:10:00Z"
+  },
+  {
+    "id": "rev-punugulu-1",
+    "placeId": "punugulu-chutney",
+    "placeName": "5 PM Punugulu & Monsoon Chutney",
+    "author": "Ravi T.",
+    "rating": 5,
+    "comment": "Crispy outside, fluffy inside, and the fresh roasted peanut chutney hits just right after 5:30 PM.",
+    "createdAt": "2026-12-26T18:05:00Z"
+  },
+  {
+    "id": "rev-punugulu-2",
+    "placeId": "punugulu-chutney",
+    "placeName": "5 PM Punugulu & Monsoon Chutney",
+    "author": "Divya G.",
+    "rating": 4,
+    "comment": "Gets crowded quickly near MVP Colony stalls, so arrive right around 5:15 PM for the hot batch.",
+    "createdAt": "2026-12-27T17:30:00Z"
+  },
+  {
+    "id": "rev-rosshill-1",
+    "placeId": "ross-hill",
+    "placeName": "Ross Hill Church & Harbour Overlook",
+    "author": "Arjun B.",
+    "rating": 5,
+    "comment": "Peaceful harbour panorama with cool sea breeze. Free entry and awesome sunset colors.",
+    "createdAt": "2026-12-25T17:00:00Z"
+  }
+]

@@ -1,0 +1,755 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#973311">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LOCAL">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icons/icon.svg">
+  <title>LOCAL — Story Detail &amp; Transcript</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#973311',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A27',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#1A6A55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A6F2D6',
+        'light-on-secondary-container': '#22715A',
+        'light-tertiary': '#005C7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00769B',
+        'light-on-tertiary-container': '#E1F3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E4DE',
+        'light-surface-container-highest': '#F4DED8',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#3A2D2A',
+        'light-inverse-on-surface': '#FFEDE8',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5E1600',
+        'dark-primary-container': '#B84A27',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#8AD5BA',
+        'dark-on-secondary': '#00382A',
+        'dark-secondary-container': '#025E49',
+        'dark-on-secondary-container': '#8AD5BA',
+        'dark-tertiary': '#7DD1FA',
+        'dark-on-tertiary': '#003547',
+        'dark-tertiary-container': '#00769B',
+        'dark-on-tertiary-container': '#E1F3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F4DED8',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#1B110E',
+        'dark-surface-bright': '#443632',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#332724',
+        'dark-surface-container-highest': '#3F322E',
+        'dark-on-surface': '#F4DED8',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B8',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#F4DED8',
+        'dark-inverse-on-surface': '#3A2D2A',
+        'dark-inverse-primary': '#A53C1A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'section-lg': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'Georgia', 'serif'],
+        'headline': ['"Newsreader"', 'Georgia', 'serif'],
+        'title': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'body': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'label': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/responsive.css">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    nav[aria-label="Primary navigation"] { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+    header.sticky { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+  </style>
+</head>
+<body data-page="story" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Detail Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a id="back-link" href="./local-voices.html" aria-label="Back to Local Voices" class="inline-flex items-center gap-gutter-xs text-light-on-surface font-label text-label-lg hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        <span id="back-label" data-design-text-token="label-lg">Local Voices</span>
+      </a>
+
+      <button id="save-story-btn" type="button" aria-label="Save story for offline listening" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+        <span id="save-icon" class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">bookmark_border</span>
+        <span id="save-label" data-design-text-token="label-md">Save</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-28 flex flex-col gap-section">
+
+      <!-- Place Photo & Provenance -->
+      <section class="flex flex-col gap-gutter-md">
+        <img id="story-image" src="./assets/images/yarada-headland.jpg" alt="Yarada Beach and Eastern Ghats headland at golden hour" class="w-full h-48 object-cover rounded-md">
+
+        <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+          <span id="story-badge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md">
+            <span id="story-badge-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">forum</span>
+            <span id="story-badge-text" data-design-text-token="label-md">Oral Tradition · Reviewed</span>
+          </span>
+          <span id="story-distance" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Yarada · 4.2 km away</span>
+        </div>
+
+        <h1 id="story-title" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+          The Coastal Lamp of Yarada Headland
+        </h1>
+
+        <!-- Storyteller Attribution -->
+        <div class="flex items-center gap-gutter-md py-gutter-sm border-y border-light-outline-variant">
+          <div class="w-10 h-10 rounded-full bg-light-surface-container flex items-center justify-center text-light-primary font-headline text-title-md shrink-0">
+            <span id="speaker-initials" data-design-text-token="title-md">SN</span>
+          </div>
+          <div class="flex-1 flex flex-col">
+            <span id="speaker-name" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Satyam Naidu</span>
+            <span id="speaker-role" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Retired boatbuilder · Recorded in తెలుగు</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full Audio Player -->
+      <section aria-label="Audio story player" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <button id="detail-play-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Play original Telugu recording" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary text-light-on-primary shrink-0 hover:bg-light-primary-container">
+            <span id="detail-play-icon" class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+          </button>
+
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div id="audio-track" class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden cursor-pointer">
+              <div id="audio-progress" class="w-1/3 h-full bg-light-primary rounded-full"></div>
+            </div>
+            <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+              <span id="current-time" data-design-text-token="mono-sm">00:46</span>
+              <span id="total-time" data-design-text-token="mono-sm">02:18</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm text-light-on-surface-variant">
+          <span id="audio-dialect" class="font-mono text-mono-sm" data-design-text-token="mono-sm">Original Audio: Telugu (Coastal Dialect)</span>
+          <button id="speed-btn" type="button" aria-label="Change playback speed" class="font-mono text-mono-sm hover:text-light-primary" data-design-text-token="mono-sm">1.0x</button>
+        </div>
+      </section>
+
+      <!-- Transcript & Translation Toggle -->
+      <section aria-labelledby="transcript-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="transcript-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+            Transcript
+          </h2>
+          <div class="inline-flex rounded-full bg-light-surface-container-low border border-light-outline-variant p-gutter-xs gap-gutter-xs" role="group" aria-label="Transcript language">
+            <button id="tab-en" type="button" aria-pressed="true" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+              <span data-design-text-token="label-md">English</span>
+            </button>
+            <button id="tab-te" type="button" aria-pressed="false" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-md">
+              <span data-design-text-token="label-md">తెలుగు</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="transcript-en" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg">
+            &#34;Before the modern beam on Dolphin&#39;s Nose was built, our grandfathers watched for a brass oil lamp tucked inside the Yarada rock shelf. On monsoon nights, when the waves hid the shoreline, that single steady flame told every catamaran crew where the calm cove lay.&#34;
+          </p>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            &#34;Even today, older families bring sesame oil up the cliff path on Kartika Pournami to remember the boats that returned safely.&#34;
+          </p>
+        </div>
+
+        <div id="transcript-te" hidden class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg">
+            &#34;డాల్ఫిన్స్ నోస్ లైట్‌హౌస్ రాకముందు, మా తాతలు యారాడ కొండ అంచున ఉన్న ఇత్తడి దీపాన్ని చూసి పడవలను ఒడ్డుకు చేర్చేవారు. వానాకాలం రాత్రుల్లో అలలు తీరాన్ని కప్పేసినప్పుడు, ఆ ఒక్క దీపం వెలుగు మాకు దారి చూపేది.&#34;
+          </p>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            &#34;ఇప్పటికీ కార్తీక పౌర్ణమి రోజున పెద్దవాళ్ళు ఆ కొండ దారిలో నువ్వుల నూనె తీసుకెళ్లి దీపం వెలిగిస్తారు.&#34;
+          </p>
+        </div>
+      </section>
+
+      <!-- Knowledge Hub Distinction Note -->
+      <section class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs text-light-secondary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">info</span>
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Knowledge Hub Note</h2>
+        </div>
+        <p id="story-note" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          <strong class="font-medium text-light-on-surface">Oral Tradition:</strong> Passed down by Yarada fishing families. Verified maritime records confirm the Dolphin&#39;s Nose Lighthouse was commissioned in 1957.
+        </p>
+        <div class="pt-gutter-xs">
+          <a id="route-cta-link" href="./travel-agent.html?dur=full" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+            <span id="route-cta-label" data-design-text-token="label-lg">Add Yarada Headland to my route</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Place Ratings, Statistics & Traveller Reviews -->
+      <section id="reviews-section" aria-labelledby="reviews-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="reviews-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+            Reviews &amp; Stats
+          </h2>
+          <span id="reviews-total-badge" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0 reviews</span>
+        </div>
+
+        <!-- Statistics Summary Card -->
+        <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+            <div class="flex items-baseline gap-gutter-sm">
+              <span id="stats-avg-rating" class="font-headline text-headline-lg-mobile text-light-primary tabular-nums" data-design-text-token="headline-lg-mobile">—</span>
+              <div class="flex flex-col">
+                <div id="stats-stars" class="flex items-center text-light-primary" aria-label="Average rating"></div>
+                <span id="stats-count-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">No ratings yet</span>
+              </div>
+            </div>
+            <span id="stats-recommend-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">thumb_up</span>
+              <span id="stats-recommend-text" data-design-text-token="label-md">— recommend</span>
+            </span>
+          </div>
+
+          <div id="stats-bars" class="flex flex-col gap-gutter-xs"></div>
+        </div>
+
+        <!-- Add Review Form -->
+        <form id="review-form" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Rate this place</span>
+            <div id="star-picker" class="flex items-center gap-gutter-xs" role="group" aria-label="Select star rating">
+              <button type="button" data-star="1" aria-label="1 star" class="star-pick-btn text-light-outline hover:text-light-primary"><span class="material-symbols-outlined text-headline-md">star</span></button>
+              <button type="button" data-star="2" aria-label="2 stars" class="star-pick-btn text-light-outline hover:text-light-primary"><span class="material-symbols-outlined text-headline-md">star</span></button>
+              <button type="button" data-star="3" aria-label="3 stars" class="star-pick-btn text-light-outline hover:text-light-primary"><span class="material-symbols-outlined text-headline-md">star</span></button>
+              <button type="button" data-star="4" aria-label="4 stars" class="star-pick-btn text-light-outline hover:text-light-primary"><span class="material-symbols-outlined text-headline-md">star</span></button>
+              <button type="button" data-star="5" aria-label="5 stars" class="star-pick-btn text-light-primary"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">star</span></button>
+            </div>
+          </div>
+
+          <input id="review-author" type="text" placeholder="Your name (optional)" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+
+          <textarea id="review-comment" rows="2" placeholder="Share a tip or comment about this place..." required class="rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0"></textarea>
+
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <span id="review-status" class="font-body text-body-md text-light-secondary" hidden>Thanks! Review saved and shared with LOCAL AI.</span>
+            <button id="review-submit-btn" type="submit" class="ml-auto inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-lg bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">rate_review</span>
+              <span data-design-text-token="label-md">Post Review</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Traveller Comments List -->
+        <div id="reviews-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+    </main>
+
+    <!-- 4-Tab Mobile Bottom Navigation (Shell Parity) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="./index.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Explore</span>
+          </a>
+        </li>
+        <li>
+          <a href="./local-voices.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">record_voice_over</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Voices</span>
+          </a>
+        </li>
+        <li>
+          <a href="./travel-agent.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">route</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Trip Agent</span>
+          </a>
+        </li>
+        <li>
+          <a href="./saved.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Saved</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const storyId = params.get('id') || 'yarada-lamp';
+      const fromPage = window.LOCAL_APP.sanitizeFrom(params.get('from'), 'local-voices.html');
+      const story = window.LOCAL_APP.getStoryById(storyId);
+
+      // Dynamic back button
+      const backLink = document.getElementById('back-link');
+      const backLabel = document.getElementById('back-label');
+      if (backLink && backLabel) {
+        backLink.href = './' + fromPage;
+        const label = window.LOCAL_APP.getBackLabel(fromPage);
+        backLabel.textContent = label;
+        backLink.setAttribute('aria-label', 'Back to ' + label);
+      }
+
+      // Populate story details dynamically (real web image with local fallback)
+      document.title = 'LOCAL — ' + story.title;
+      const storyImg = document.getElementById('story-image');
+      storyImg.alt = story.imageAlt || story.title;
+      window.LOCAL_APP.applyImageWithFallback(storyImg, story);
+      document.getElementById('story-title').textContent = story.title;
+      document.getElementById('story-distance').textContent = story.distanceLabel;
+      document.getElementById('speaker-initials').textContent = story.speakerInitials;
+      document.getElementById('speaker-name').textContent = story.speakerName;
+      document.getElementById('speaker-role').textContent = story.speakerRole;
+      document.getElementById('audio-dialect').textContent = story.audioDialect;
+      document.getElementById('current-time').textContent = story.initialTime;
+      document.getElementById('total-time').textContent = story.duration;
+      document.getElementById('audio-progress').style.width = story.initialProgress + '%';
+
+      const badge = document.getElementById('story-badge');
+      const badgeIcon = document.getElementById('story-badge-icon');
+      const badgeText = document.getElementById('story-badge-text');
+      if (story.badgeVariant === 'secondary') {
+        badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md';
+      } else {
+        badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md';
+      }
+      badgeIcon.textContent = story.badgeIcon;
+      badgeText.textContent = story.detailBadgeLabel;
+
+      function renderTranscript(container, lines) {
+        container.innerHTML = '';
+        lines.forEach(function (line, i) {
+          const p = document.createElement('p');
+          p.className = i === 0
+            ? 'font-body text-body-lg text-light-on-surface text-pretty'
+            : 'font-body text-body-md text-light-on-surface-variant text-pretty';
+          p.setAttribute('data-design-text-token', i === 0 ? 'body-lg' : 'body-md');
+          p.textContent = line;
+          container.appendChild(p);
+        });
+      }
+
+      const boxEn = document.getElementById('transcript-en');
+      const boxTe = document.getElementById('transcript-te');
+      renderTranscript(boxEn, story.transcriptEn);
+      renderTranscript(boxTe, story.transcriptTe);
+
+      const noteEl = document.getElementById('story-note');
+      noteEl.innerHTML = '';
+      const strong = document.createElement('strong');
+      strong.className = 'font-medium text-light-on-surface';
+      strong.textContent = story.noteLabel + ' ';
+      noteEl.appendChild(strong);
+      noteEl.appendChild(document.createTextNode(story.noteBody));
+
+      const routeCtaLink = document.getElementById('route-cta-link');
+      const routeCtaLabel = document.getElementById('route-cta-label');
+      routeCtaLink.href = './travel-agent.html?dur=' + encodeURIComponent(story.routeCtaDur || '4h');
+      routeCtaLabel.textContent = story.routeCtaLabel;
+
+      // Bookmark toggle persisted in localStorage
+      const saveBtn = document.getElementById('save-story-btn');
+      const saveIcon = document.getElementById('save-icon');
+      const saveLabel = document.getElementById('save-label');
+
+      function applySaved(saved) {
+        saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+        saveIcon.textContent = saved ? 'bookmark' : 'bookmark_border';
+        saveLabel.textContent = saved ? 'Saved' : 'Save';
+      }
+
+      applySaved(window.LOCAL_APP.isBookmarked(story.id));
+      saveBtn.addEventListener('click', function () {
+        applySaved(window.LOCAL_APP.toggleBookmark(story.id));
+      });
+
+      // Audio player with progress scrubbing & speed toggle
+      const playBtn = document.getElementById('detail-play-btn');
+      const playIcon = document.getElementById('detail-play-icon');
+      const progressEl = document.getElementById('audio-progress');
+      const currentTimeEl = document.getElementById('current-time');
+      const audioTrack = document.getElementById('audio-track');
+      const speedBtn = document.getElementById('speed-btn');
+
+      const speeds = [1.0, 1.25, 1.5, 0.75];
+      let speedIdx = 0;
+      let isTeTranscript = story.recordedAudio ? (story.originalLang === 'te') : window.LOCAL_APP.getLangTe();
+      const startSeconds = Math.round((story.initialProgress / 100) * story.durationSec);
+      let currentSec = startSeconds;
+      const storyTitleEl = document.getElementById('story-title');
+      const audioDialectEl = document.getElementById('audio-dialect');
+
+      function updateProgressUI(elapsed, total) {
+        currentSec = elapsed;
+        const pct = total > 0 ? Math.min(100, (elapsed / total) * 100) : 0;
+        progressEl.style.width = pct + '%';
+        currentTimeEl.textContent = window.LOCAL_APP.formatTime(elapsed);
+      }
+
+      function startAudioForCurrentLang() {
+        playIcon.textContent = 'pause';
+        window.LOCAL_APP.audio.play(story, {
+          isTe: isTeTranscript,
+          langCode: isTeTranscript ? 'te' : 'en',
+          rate: speeds[speedIdx],
+          startSec: currentSec,
+          onTick: updateProgressUI,
+          onEnd: function () {
+            playIcon.textContent = 'play_arrow';
+          }
+        });
+      }
+
+      playBtn.addEventListener('click', function () {
+        const playing = playIcon.textContent.trim() === 'pause';
+        if (playing) {
+          window.LOCAL_APP.audio.pause();
+          playIcon.textContent = 'play_arrow';
+        } else {
+          startAudioForCurrentLang();
+        }
+      });
+
+      audioTrack.addEventListener('click', function (e) {
+        const rect = audioTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const targetSec = ratio * story.durationSec;
+        window.LOCAL_APP.audio.elapsedSec = targetSec;
+        updateProgressUI(targetSec, story.durationSec);
+      });
+
+      speedBtn.addEventListener('click', function () {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        const rate = speeds[speedIdx];
+        speedBtn.textContent = rate + (rate === 1 ? '.0x' : 'x');
+        window.LOCAL_APP.audio.rate = rate;
+      });
+
+      // Transcript EN / Telugu toggle (auto-translates text + switches audio language)
+      const tabEn = document.getElementById('tab-en');
+      const tabTe = document.getElementById('tab-te');
+
+      async function ensureTranslated(te) {
+        if (te) {
+          const sameAsEn = !story.transcriptTe || !story.transcriptTe.length || JSON.stringify(story.transcriptTe) === JSON.stringify(story.transcriptEn);
+          if (sameAsEn && story.transcriptEn && story.transcriptEn.length) {
+            const translated = await window.LOCAL_APP.translateTexts([story.title].concat(story.transcriptEn), 'te', 'auto');
+            if (translated && translated.length) {
+              story.titleTe = translated[0] || story.titleTe || story.title;
+              story.transcriptTe = translated.slice(1);
+              renderTranscript(boxTe, story.transcriptTe);
+            }
+          }
+        } else {
+          const sameAsTe = !story.transcriptEn || !story.transcriptEn.length || JSON.stringify(story.transcriptEn) === JSON.stringify(story.transcriptTe);
+          if (sameAsTe && story.transcriptTe && story.transcriptTe.length) {
+            const translated = await window.LOCAL_APP.translateTexts([story.titleTe || story.title].concat(story.transcriptTe), 'en', 'auto');
+            if (translated && translated.length) {
+              story.title = translated[0] || story.title;
+              story.transcriptEn = translated.slice(1);
+              renderTranscript(boxEn, story.transcriptEn);
+            }
+          }
+        }
+      }
+
+      async function setTranscriptLang(te) {
+        const wasPlaying = playIcon.textContent.trim() === 'pause';
+        isTeTranscript = te;
+        tabEn.setAttribute('aria-pressed', te ? 'false' : 'true');
+        tabTe.setAttribute('aria-pressed', te ? 'true' : 'false');
+        tabEn.className = te
+          ? 'px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-md'
+          : 'px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md';
+        tabTe.className = te
+          ? 'px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+          : 'px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-md';
+
+        await ensureTranslated(te);
+
+        if (te) {
+          boxTe.removeAttribute('hidden');
+          boxEn.setAttribute('hidden', '');
+          if (storyTitleEl && story.titleTe) storyTitleEl.textContent = story.titleTe;
+          if (audioDialectEl) {
+            audioDialectEl.textContent = (story.recordedAudio && story.originalLang === 'te')
+              ? 'Original Recorded Audio: తెలుగు'
+              : 'Audio Language: తెలుగు (Sarvam AI / TTS)';
+          }
+        } else {
+          boxEn.removeAttribute('hidden');
+          boxTe.setAttribute('hidden', '');
+          if (storyTitleEl) storyTitleEl.textContent = story.title;
+          if (audioDialectEl) {
+            audioDialectEl.textContent = (story.recordedAudio && (story.originalLang || 'en') === 'en')
+              ? 'Original Recorded Audio: English'
+              : 'Audio Language: English (Sarvam AI / TTS)';
+          }
+        }
+
+        if (wasPlaying) {
+          startAudioForCurrentLang();
+        }
+      }
+
+      tabEn.addEventListener('click', function () { setTranscriptLang(false); });
+      tabTe.addEventListener('click', function () { setTranscriptLang(true); });
+      setTranscriptLang(isTeTranscript);
+      document.addEventListener('local:storiesupdated', function () {
+        const refreshed = window.LOCAL_APP.getStoryById(storyId);
+        if (refreshed && refreshed.id === storyId) {
+          window.LOCAL_APP.applyImageWithFallback(storyImg, refreshed);
+        }
+      });
+
+      // Reviews, Comments & Statistics
+      const totalBadge = document.getElementById('reviews-total-badge');
+      const avgRatingEl = document.getElementById('stats-avg-rating');
+      const starsEl = document.getElementById('stats-stars');
+      const countLabelEl = document.getElementById('stats-count-label');
+      const recTextEl = document.getElementById('stats-recommend-text');
+      const barsEl = document.getElementById('stats-bars');
+      const reviewsListEl = document.getElementById('reviews-list');
+      const reviewForm = document.getElementById('review-form');
+      const authorInput = document.getElementById('review-author');
+      const commentInput = document.getElementById('review-comment');
+      const statusEl = document.getElementById('review-status');
+      const submitReviewBtn = document.getElementById('review-submit-btn');
+      const starBtns = document.querySelectorAll('.star-pick-btn');
+      let selectedRating = 5;
+
+      function paintStarPicker(val) {
+        selectedRating = val;
+        starBtns.forEach(function (btn) {
+          const s = Number(btn.getAttribute('data-star'));
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const filled = s <= val;
+          btn.className = filled
+            ? 'star-pick-btn text-light-primary'
+            : 'star-pick-btn text-light-outline hover:text-light-primary';
+          icon.style.fontVariationSettings = filled ? "'FILL' 1" : "'FILL' 0";
+        });
+      }
+
+      starBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          paintStarPicker(Number(btn.getAttribute('data-star')));
+        });
+      });
+      paintStarPicker(5);
+
+      function renderReviewsUI(data) {
+        const stats = (data && data.stats) || { count: 0, avgRating: 0, recommendPercent: 0, distribution: {} };
+        const reviews = (data && data.reviews) || [];
+        const count = stats.count || 0;
+
+        totalBadge.textContent = count + (count === 1 ? ' review' : ' reviews');
+        avgRatingEl.textContent = count ? Number(stats.avgRating).toFixed(1) : '—';
+        countLabelEl.textContent = count ? ('Based on ' + count + (count === 1 ? ' rating' : ' ratings')) : 'No ratings yet';
+        recTextEl.textContent = count ? (stats.recommendPercent + '% recommend') : 'Be the first';
+
+        starsEl.innerHTML = '';
+        const rounded = Math.round(stats.avgRating || 0);
+        for (let i = 1; i <= 5; i++) {
+          const ic = document.createElement('span');
+          ic.className = 'material-symbols-outlined text-body-md ' + (i <= rounded ? 'text-light-primary' : 'text-light-outline-variant');
+          ic.style.fontVariationSettings = i <= rounded ? "'FILL' 1" : "'FILL' 0";
+          ic.textContent = 'star';
+          starsEl.appendChild(ic);
+        }
+
+        barsEl.innerHTML = '';
+        const dist = stats.distribution || {};
+        [5, 4, 3, 2, 1].forEach(function (star) {
+          const c = Number(dist[String(star)] || 0);
+          const pct = count ? Math.round((c / count) * 100) : 0;
+          const row = document.createElement('div');
+          row.className = 'flex items-center gap-gutter-sm';
+          row.innerHTML =
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant w-6 tabular-nums">' + star + '★</span>' +
+            '<div class="flex-1 h-2 rounded-full bg-light-surface-container-highest overflow-hidden">' +
+              '<div class="h-full bg-light-primary rounded-full" style="width:' + pct + '%"></div>' +
+            '</div>' +
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant w-8 text-right tabular-nums">' + c + '</span>';
+          barsEl.appendChild(row);
+        });
+
+        reviewsListEl.innerHTML = '';
+        if (!reviews.length) {
+          const empty = document.createElement('p');
+          empty.className = 'font-body text-body-md text-light-on-surface-variant rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md';
+          empty.textContent = 'No comments yet. Share your experience to help other travellers and inform LOCAL AI.';
+          reviewsListEl.appendChild(empty);
+          return;
+        }
+
+        reviews.forEach(function (rev) {
+          const card = document.createElement('article');
+          card.className = 'rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs';
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-gutter-sm';
+
+          const author = document.createElement('span');
+          author.className = 'font-title text-title-md text-light-on-surface';
+          author.textContent = rev.author || 'Traveller';
+
+          const meta = document.createElement('span');
+          meta.className = 'font-mono text-mono-sm text-light-primary tabular-nums';
+          meta.textContent = '★ ' + rev.rating + '/5' + (rev.createdAt ? (' · ' + String(rev.createdAt).slice(0, 10)) : '');
+
+          header.appendChild(author);
+          header.appendChild(meta);
+
+          const body = document.createElement('p');
+          body.className = 'font-body text-body-md text-light-on-surface-variant text-pretty';
+          body.textContent = rev.comment || '';
+
+          card.appendChild(header);
+          card.appendChild(body);
+          reviewsListEl.appendChild(card);
+        });
+      }
+
+      window.LOCAL_APP.fetchPlaceReviews(story.id).then(renderReviewsUI);
+
+      if (reviewForm) {
+        reviewForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const comment = (commentInput.value || '').trim();
+          if (!comment) return;
+          submitReviewBtn.disabled = true;
+          const res = await window.LOCAL_APP.submitPlaceReview({
+            placeId: story.id,
+            placeName: story.title,
+            author: (authorInput.value || '').trim() || 'Traveller',
+            rating: selectedRating,
+            comment: comment
+          });
+          submitReviewBtn.disabled = false;
+          if (res) {
+            renderReviewsUI(res);
+            commentInput.value = '';
+            statusEl.removeAttribute('hidden');
+            setTimeout(function () { statusEl.setAttribute('hidden', ''); }, 3500);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

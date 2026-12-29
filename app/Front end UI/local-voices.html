@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#973311">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LOCAL">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icons/icon.svg">
+  <title>LOCAL — Local Voices &amp; Knowledge Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#973311',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A27',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#1A6A55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A6F2D6',
+        'light-on-secondary-container': '#22715A',
+        'light-tertiary': '#005C7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00769B',
+        'light-on-tertiary-container': '#E1F3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E4DE',
+        'light-surface-container-highest': '#F4DED8',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#3A2D2A',
+        'light-inverse-on-surface': '#FFEDE8',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5E1600',
+        'dark-primary-container': '#B84A27',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#8AD5BA',
+        'dark-on-secondary': '#00382A',
+        'dark-secondary-container': '#025E49',
+        'dark-on-secondary-container': '#8AD5BA',
+        'dark-tertiary': '#7DD1FA',
+        'dark-on-tertiary': '#003547',
+        'dark-tertiary-container': '#00769B',
+        'dark-on-tertiary-container': '#E1F3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F4DED8',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#1B110E',
+        'dark-surface-bright': '#443632',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#332724',
+        'dark-surface-container-highest': '#3F322E',
+        'dark-on-surface': '#F4DED8',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B8',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#F4DED8',
+        'dark-inverse-on-surface': '#3A2D2A',
+        'dark-inverse-primary': '#A53C1A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'section-lg': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'Georgia', 'serif'],
+        'headline': ['"Newsreader"', 'Georgia', 'serif'],
+        'title': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'body': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'label': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/responsive.css">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    nav[aria-label="Primary navigation"] { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+    header.sticky { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+  </style>
+</head>
+<body data-page="voices" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky App Header (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="./index.html" class="font-headline text-headline-md text-light-primary tracking-tight" data-design-text-token="headline-md">LOCAL</a>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
+          <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-md">Visakhapatnam</span>
+        </span>
+      </div>
+
+      <button id="lang-toggle" type="button" aria-label="Switch language between English and Telugu" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">translate</span>
+        <span id="lang-label" data-design-text-token="label-md">EN / తెలుగు</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-32 flex flex-col gap-section">
+
+      <!-- Page Intro & Contributor Callout -->
+      <section aria-labelledby="voices-title" class="flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 id="voices-title" class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">
+              Local Voices
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Community stories recorded in Telugu &amp; English, reviewed and linked to place.
+            </p>
+          </div>
+          <!-- COMPONENT: button-primary -->
+          <a href="./contributor-recorder.html?from=local-voices.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-lg bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">mic</span>
+            <span data-design-text-token="label-md">Share Story</span>
+          </a>
+        </div>
+
+        <!-- COMPONENT: searchbar-standard -->
+        <form id="voices-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="w-full flex items-center gap-gutter-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm focus-within:border-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">search</span>
+          <input id="voices-search" type="search" aria-label="Search Local Voices stories" placeholder="Search places, artisans, or legends..." class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+        </form>
+
+        <!-- Category Filter Chips -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Story categories">
+          <button type="button" data-cat="all" aria-pressed="true" class="cat-chip shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+            <span id="all-cat-label" data-design-text-token="label-md">All (4)</span>
+          </button>
+          <button type="button" data-cat="heritage" aria-pressed="false" class="cat-chip shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-md">Heritage</span>
+          </button>
+          <button type="button" data-cat="food" aria-pressed="false" class="cat-chip shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-md">Food</span>
+          </button>
+          <button type="button" data-cat="crafts" aria-pressed="false" class="cat-chip shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-md">Crafts</span>
+          </button>
+          <button type="button" data-cat="oral" aria-pressed="false" class="cat-chip shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-md">Oral Legends</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Knowledge Hub Legend Banner -->
+      <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">fact_check</span>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Every story separates <strong class="font-medium text-light-on-surface">Verified Facts</strong> from <strong class="font-medium text-light-on-surface">Oral Traditions</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Dynamic Stories List -->
+      <section id="voices-list" aria-label="Community stories" class="flex flex-col gap-gutter-lg"></section>
+    </main>
+
+    <!-- Floating Voice AI Dock Button -->
+    <div class="floating-voice-dock fixed bottom-20 left-1/2 -translate-x-1/2 w-full max-w-md px-page-margin pointer-events-none flex justify-end z-30">
+      <a href="./voice-assistant.html?from=local-voices.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="pointer-events-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary-container transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+        <span data-design-text-token="label-lg">Ask LOCAL</span>
+      </a>
+    </div>
+
+    <!-- 4-Tab Mobile Bottom Navigation (Shell Parity) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="./index.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Explore</span>
+          </a>
+        </li>
+        <li>
+          <a href="./local-voices.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">record_voice_over</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Voices</span>
+          </a>
+        </li>
+        <li>
+          <a href="./travel-agent.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">route</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Trip Agent</span>
+          </a>
+        </li>
+        <li>
+          <a href="./saved.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Saved</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script>
+    (function () {
+      const voicesList = document.getElementById('voices-list');
+      const allCatLabel = document.getElementById('all-cat-label');
+      const searchInput = document.getElementById('voices-search');
+      const searchForm = document.getElementById('voices-search-form');
+      const catChips = document.querySelectorAll('.cat-chip');
+      let activeCat = 'all';
+
+      function buildStoryCard(story, isFeatured) {
+        const isSec = story.badgeVariant === 'secondary';
+        const badgeClass = isSec
+          ? 'bg-light-secondary-container text-light-on-secondary-container'
+          : 'bg-light-tertiary-container text-light-on-tertiary-container';
+        const detailHref = './story-detail.html?id=' + encodeURIComponent(story.id) + '&from=local-voices.html';
+
+        const card = document.createElement('article');
+        card.setAttribute('data-component-id', 'card-action');
+        card.setAttribute('data-component-type', 'card');
+        card.setAttribute('data-component-variant', 'action');
+        card.setAttribute('data-cat', story.category || (isSec ? 'heritage' : 'oral'));
+        card.className = 'voice-item w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md';
+
+        const badge = document.createElement('span');
+        badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ' + badgeClass + ' font-label text-label-md';
+        const bIcon = document.createElement('span');
+        bIcon.className = 'material-symbols-outlined text-body-md';
+        bIcon.setAttribute('aria-hidden', 'true');
+        bIcon.textContent = story.badgeIcon || (isSec ? 'verified' : 'forum');
+        const bText = document.createElement('span');
+        bText.setAttribute('data-design-text-token', 'label-md');
+        bText.textContent = story.badgeLabel || (isSec ? 'Verified Fact' : 'Oral Tradition');
+        badge.appendChild(bIcon);
+        badge.appendChild(bText);
+
+        const loc = document.createElement('span');
+        loc.className = 'font-mono text-mono-sm text-light-on-surface-variant tabular-nums';
+        loc.setAttribute('data-design-text-token', 'mono-sm');
+        loc.textContent = story.location;
+
+        if (isFeatured) {
+          const imgLink = document.createElement('a');
+          imgLink.href = detailHref;
+          imgLink.className = 'block';
+          const img = document.createElement('img');
+          img.alt = story.imageAlt || story.title;
+          img.className = 'w-full h-36 object-cover rounded-sm';
+          window.LOCAL_APP.applyImageWithFallback(img, story);
+          imgLink.appendChild(img);
+
+          const metaRow = document.createElement('div');
+          metaRow.className = 'flex items-center justify-between gap-gutter-sm';
+          metaRow.appendChild(badge);
+          metaRow.appendChild(loc);
+
+          const body = document.createElement('div');
+          body.className = 'flex flex-col gap-gutter-xs';
+          const link = document.createElement('a');
+          link.href = detailHref;
+          link.className = 'hover:text-light-primary transition-colors';
+          const h2 = document.createElement('h2');
+          h2.className = 'font-headline text-headline-md text-light-on-surface';
+          h2.setAttribute('data-design-text-token', 'headline-md');
+          h2.textContent = story.title;
+          link.appendChild(h2);
+          const p = document.createElement('p');
+          p.className = 'font-body text-body-md text-light-on-surface-variant text-pretty';
+          p.setAttribute('data-design-text-token', 'body-md');
+          p.textContent = story.summary;
+          body.appendChild(link);
+          body.appendChild(p);
+
+          card.appendChild(imgLink);
+          card.appendChild(metaRow);
+          card.appendChild(body);
+        } else {
+          const top = document.createElement('div');
+          top.className = 'flex items-start gap-gutter-md';
+          const imgLink = document.createElement('a');
+          imgLink.href = detailHref;
+          imgLink.className = 'shrink-0';
+          const img = document.createElement('img');
+          img.alt = story.imageAlt || story.title;
+          img.className = 'w-14 h-14 rounded-md object-cover shrink-0';
+          window.LOCAL_APP.applyImageWithFallback(img, story);
+          imgLink.appendChild(img);
+
+          const info = document.createElement('div');
+          info.className = 'flex-1 flex flex-col gap-gutter-xs';
+          const metaRow = document.createElement('div');
+          metaRow.className = 'flex items-center justify-between gap-gutter-xs flex-wrap';
+          metaRow.appendChild(badge);
+          metaRow.appendChild(loc);
+          const link = document.createElement('a');
+          link.href = detailHref;
+          link.className = 'hover:text-light-primary transition-colors';
+          const h2 = document.createElement('h2');
+          h2.className = 'font-title text-title-md text-light-on-surface';
+          h2.setAttribute('data-design-text-token', 'title-md');
+          h2.textContent = story.title;
+          link.appendChild(h2);
+          info.appendChild(metaRow);
+          info.appendChild(link);
+          top.appendChild(imgLink);
+          top.appendChild(info);
+
+          const p = document.createElement('p');
+          p.className = 'font-body text-body-md text-light-on-surface-variant text-pretty';
+          p.setAttribute('data-design-text-token', 'body-md');
+          p.textContent = story.summary;
+
+          card.appendChild(top);
+          card.appendChild(p);
+        }
+
+        const footer = document.createElement('footer');
+        footer.className = 'flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant';
+        const meta = document.createElement('span');
+        meta.className = 'font-mono text-mono-sm text-light-on-surface-variant tabular-nums';
+        meta.setAttribute('data-design-text-token', 'mono-sm');
+        const allStats = window.LOCAL_APP.getCachedReviewStats ? window.LOCAL_APP.getCachedReviewStats() : {};
+        const stStat = allStats[story.id];
+        const ratingText = (stStat && stStat.count) ? (' · ★ ' + Number(stStat.avgRating).toFixed(1) + ' (' + stStat.count + ')') : '';
+        meta.textContent = story.langMeta + ratingText;
+        const openBtn = document.createElement('a');
+        openBtn.href = detailHref;
+        openBtn.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-lg bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container';
+        openBtn.innerHTML = '<span class="material-symbols-outlined text-title-md" style="font-variation-settings: \'FILL\' 1;">play_arrow</span><span data-design-text-token="label-md">Open Story</span>';
+        footer.appendChild(meta);
+        footer.appendChild(openBtn);
+        card.appendChild(footer);
+
+        return card;
+      }
+
+      function renderVoices() {
+        if (!voicesList) return;
+        const allStories = window.LOCAL_APP.getAllStories();
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+        if (allCatLabel) {
+          allCatLabel.textContent = 'All (' + allStories.length + ')';
+        }
+
+        const matched = allStories.filter(function (story) {
+          const catMatch = activeCat === 'all' || (story.category || 'oral') === activeCat;
+          const haystack = [story.title, story.summary, story.location, story.speakerName, story.badgeLabel, story.category].join(' ').toLowerCase();
+          return catMatch && (!q || haystack.indexOf(q) !== -1);
+        });
+
+        voicesList.innerHTML = '';
+        if (!matched.length) {
+          const empty = document.createElement('p');
+          empty.className = 'font-body text-body-md text-light-on-surface-variant rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg';
+          empty.textContent = 'No stories match your filter yet. Try another keyword or tap Share Story to contribute one.';
+          voicesList.appendChild(empty);
+          return;
+        }
+
+        matched.forEach(function (story, idx) {
+          voicesList.appendChild(buildStoryCard(story, idx < 2 || Boolean(story.isCommunity)));
+        });
+      }
+
+      catChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeCat = chip.getAttribute('data-cat');
+          catChips.forEach(function (c) {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'cat-chip shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+              : 'cat-chip shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low';
+          });
+          renderVoices();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', renderVoices);
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          renderVoices();
+        });
+      }
+
+      renderVoices();
+      document.addEventListener('local:storiesupdated', renderVoices);
+      document.addEventListener('local:reviewsupdated', renderVoices);
+    })();
+  </script>
+
+
+</body></html>

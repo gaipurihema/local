@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#973311">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LOCAL">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icons/icon.svg">
+  <title>LOCAL — Contribute a Local Voice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#973311',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A27',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#1A6A55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A6F2D6',
+        'light-on-secondary-container': '#22715A',
+        'light-tertiary': '#005C7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00769B',
+        'light-on-tertiary-container': '#E1F3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E4DE',
+        'light-surface-container-highest': '#F4DED8',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#3A2D2A',
+        'light-inverse-on-surface': '#FFEDE8',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5E1600',
+        'dark-primary-container': '#B84A27',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#8AD5BA',
+        'dark-on-secondary': '#00382A',
+        'dark-secondary-container': '#025E49',
+        'dark-on-secondary-container': '#8AD5BA',
+        'dark-tertiary': '#7DD1FA',
+        'dark-on-tertiary': '#003547',
+        'dark-tertiary-container': '#00769B',
+        'dark-on-tertiary-container': '#E1F3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F4DED8',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#1B110E',
+        'dark-surface-bright': '#443632',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#332724',
+        'dark-surface-container-highest': '#3F322E',
+        'dark-on-surface': '#F4DED8',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B8',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#F4DED8',
+        'dark-inverse-on-surface': '#3A2D2A',
+        'dark-inverse-primary': '#A53C1A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'section-lg': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'Georgia', 'serif'],
+        'headline': ['"Newsreader"', 'Georgia', 'serif'],
+        'title': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'body': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'label': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/responsive.css">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    header.sticky { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+    main { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
+  </style>
+</head>
+<body data-page="contributor" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Focused Task-Flow Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a id="back-link" href="./local-voices.html" aria-label="Back to Local Voices" class="inline-flex items-center gap-gutter-xs text-light-on-surface font-label text-label-lg hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Voices</span>
+      </a>
+      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Contributor Studio</span>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-12 flex flex-col gap-section">
+
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">
+          Record a Local Voice
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Speak in Telugu or English. We transcribe, translate, and review every story before linking it to Visakhapatnam.
+        </p>
+      </section>
+
+      <!-- Voice Recorder Box -->
+      <section aria-label="Voice recorder" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col items-center gap-gutter-md text-center">
+        <button id="record-btn" type="button" aria-label="Start or stop recording" aria-pressed="false" class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+          <span id="record-icon" class="material-symbols-outlined text-headline-lg-mobile" aria-hidden="true">mic</span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="record-status" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tap to record in తెలుగు or English</span>
+          <span id="record-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Max 3:00 · Auto-transcribed</span>
+        </div>
+      </section>
+
+      <!-- Story Metadata -->
+      <form id="contributor-form" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="story-title" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Story title</label>
+          <input id="story-title" type="text" placeholder="e.g. Old Town Bamboo Basket Weavers" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="story-place" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Linked Visakhapatnam location</label>
+          <input id="story-place" type="text" value="One Town · Kurupam Market" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="story-speaker" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Storyteller name (optional)</label>
+          <input id="story-speaker" type="text" placeholder="e.g. Lakshmi Narayana" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="story-summary" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Short story summary</label>
+          <textarea id="story-summary" rows="3" placeholder="Share what makes this place or tradition special..." class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0"></textarea>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Upload a photo of this place</span>
+          <label for="story-photo-input" class="cursor-pointer rounded-lg bg-light-surface-container-low border border-dashed border-light-outline-variant px-gutter-md py-gutter-lg flex items-center justify-center gap-gutter-sm text-light-on-surface hover:border-light-primary transition-colors">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">add_photo_alternate</span>
+            <span id="photo-picker-label" class="font-label text-label-md" data-design-text-token="label-md">Choose photo from device (JPG, PNG, WebP)</span>
+          </label>
+          <input id="story-photo-input" type="file" accept="image/*" class="sr-only">
+          <div id="photo-preview-wrap" hidden class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex flex-col gap-gutter-sm">
+            <img id="photo-preview-img" src="" alt="Uploaded story preview" class="w-full h-44 object-cover rounded-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span id="photo-preview-name" class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm"></span>
+              <button id="remove-photo-btn" type="button" class="font-label text-label-md text-light-primary hover:underline shrink-0" data-design-text-token="label-md">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <label for="story-topic" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Topic</label>
+          <select id="story-topic" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+            <option value="oral">Oral Legends</option>
+            <option value="heritage">Heritage</option>
+            <option value="food">Food</option>
+            <option value="crafts">Crafts</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Knowledge Hub category</span>
+          <div class="grid grid-cols-2 gap-gutter-sm" role="group" aria-label="Story classification">
+            <button type="button" data-kind="oral" aria-pressed="true" class="kind-btn py-gutter-sm px-gutter-md rounded-lg bg-light-primary text-light-on-primary font-label text-label-md">
+              <span data-design-text-token="label-md">Oral Tradition</span>
+            </button>
+            <button type="button" data-kind="fact" aria-pressed="false" class="kind-btn py-gutter-sm px-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-md">Historical Fact</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="submit-story-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-gutter-md px-gutter-lg rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">Submit for Community Review</span>
+        </button>
+
+        <p id="submit-msg" hidden class="font-body text-body-md text-light-secondary text-center" data-design-text-token="body-md">
+          Submitted! Your story and photo are now live in Local Voices. <a href="./local-voices.html" class="underline text-light-primary font-medium">View Local Voices</a>
+        </p>
+      </form>
+
+    </main>
+
+  </div>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const fromPage = window.LOCAL_APP.sanitizeFrom(params.get('from'), 'local-voices.html');
+      const backLink = document.getElementById('back-link');
+      if (backLink) backLink.href = './' + fromPage;
+
+      const recordBtn = document.getElementById('record-btn');
+      const recordIcon = document.getElementById('record-icon');
+      const recordStatus = document.getElementById('record-status');
+      const recordMeta = document.getElementById('record-meta');
+      const kindBtns = document.querySelectorAll('.kind-btn');
+      const form = document.getElementById('contributor-form');
+      const titleInput = document.getElementById('story-title');
+      const placeInput = document.getElementById('story-place');
+      const speakerInput = document.getElementById('story-speaker');
+      const summaryInput = document.getElementById('story-summary');
+      const topicSelect = document.getElementById('story-topic');
+      const photoInput = document.getElementById('story-photo-input');
+      const photoPickerLabel = document.getElementById('photo-picker-label');
+      const photoPreviewWrap = document.getElementById('photo-preview-wrap');
+      const photoPreviewImg = document.getElementById('photo-preview-img');
+      const photoPreviewName = document.getElementById('photo-preview-name');
+      const removePhotoBtn = document.getElementById('remove-photo-btn');
+      const submitBtn = document.getElementById('submit-story-btn');
+      const submitMsg = document.getElementById('submit-msg');
+
+      let uploadedImageDataUrl = '';
+
+      function compressImageFile(file) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onerror = function () { reject(new Error('Could not read file')); };
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onerror = function () { resolve(ev.target.result); };
+            img.onload = function () {
+              const maxSide = 1280;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxSide || h > maxSide) {
+                if (w >= h) {
+                  h = Math.round((h * maxSide) / w);
+                  w = maxSide;
+                } else {
+                  w = Math.round((w * maxSide) / h);
+                  h = maxSide;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              try {
+                resolve(canvas.toDataURL('image/jpeg', 0.82));
+              } catch (_) {
+                resolve(ev.target.result);
+              }
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (photoInput) {
+        photoInput.addEventListener('change', async function () {
+          const file = photoInput.files && photoInput.files[0];
+          if (!file) return;
+          if (!file.type.startsWith('image/')) {
+            photoPickerLabel.textContent = 'Please select a valid image file';
+            return;
+          }
+          photoPickerLabel.textContent = 'Preparing photo…';
+          try {
+            uploadedImageDataUrl = await compressImageFile(file);
+            photoPreviewImg.src = uploadedImageDataUrl;
+            photoPreviewName.textContent = file.name;
+            photoPreviewWrap.removeAttribute('hidden');
+            photoPickerLabel.textContent = 'Replace photo';
+          } catch (_) {
+            photoPickerLabel.textContent = 'Could not load image — try another';
+          }
+        });
+      }
+
+      if (removePhotoBtn) {
+        removePhotoBtn.addEventListener('click', function () {
+          uploadedImageDataUrl = '';
+          photoInput.value = '';
+          photoPreviewImg.src = '';
+          photoPreviewWrap.setAttribute('hidden', '');
+          photoPickerLabel.textContent = 'Choose photo from device (JPG, PNG, WebP)';
+        });
+      }
+
+      let selectedKind = 'oral';
+      let isRecording = false;
+      let elapsed = 0;
+      let timer = null;
+      let recordedDuration = 42;
+      let mediaRecorder = null;
+      let mediaStream = null;
+      let recordedChunks = [];
+      let recordedAudioDataUrl = '';
+      let speechRec = null;
+
+      function stopRecording() {
+        isRecording = false;
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        if (speechRec) {
+          try { speechRec.stop(); } catch (_) {}
+          speechRec = null;
+        }
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          try { mediaRecorder.stop(); } catch (_) {}
+        }
+        if (mediaStream) {
+          mediaStream.getTracks().forEach(function (t) { t.stop(); });
+          mediaStream = null;
+        }
+        recordedDuration = elapsed > 0 ? elapsed : 42;
+        recordBtn.setAttribute('aria-pressed', 'false');
+        recordIcon.textContent = 'mic';
+        recordStatus.textContent = 'Recording saved · ' + window.LOCAL_APP.formatTime(recordedDuration);
+        recordMeta.textContent = 'Max 3:00 · Auto-transcribed & translated (EN + తెలుగు)';
+      }
+
+      function startTimer() {
+        elapsed = 0;
+        recordMeta.textContent = '00:00 / 03:00 · Recording';
+        timer = setInterval(function () {
+          elapsed++;
+          recordMeta.textContent = window.LOCAL_APP.formatTime(elapsed) + ' / 03:00 · Recording';
+          if (elapsed >= 180) stopRecording();
+        }, 1000);
+      }
+
+      if (recordBtn) {
+        recordBtn.addEventListener('click', function () {
+          if (isRecording) {
+            stopRecording();
+            return;
+          }
+          isRecording = true;
+          recordBtn.setAttribute('aria-pressed', 'true');
+          recordIcon.textContent = 'stop';
+          recordStatus.textContent = 'Listening in తెలుగు / English...';
+
+          const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (SpeechRecognition) {
+            try {
+              const langMeta = window.LOCAL_APP.getLangMeta(window.LOCAL_APP.getLangCode());
+              speechRec = new SpeechRecognition();
+              speechRec.lang = langMeta.speech || 'te-IN';
+              speechRec.continuous = true;
+              speechRec.interimResults = false;
+              speechRec.onresult = function (event) {
+                let spoken = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                  if (event.results[i].isFinal) {
+                    spoken += event.results[i][0].transcript + ' ';
+                  }
+                }
+                if (spoken.trim() && summaryInput) {
+                  summaryInput.value = (summaryInput.value ? summaryInput.value + ' ' : '') + spoken.trim();
+                }
+              };
+              speechRec.start();
+            } catch (_) {}
+          }
+
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia({ audio: true })
+              .then(function (stream) {
+                mediaStream = stream;
+                recordedChunks = [];
+                try {
+                  const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
+                  mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType: mimeType }) : new MediaRecorder(stream);
+                  mediaRecorder.ondataavailable = function (ev) {
+                    if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+                  };
+                  mediaRecorder.onstop = function () {
+                    if (!recordedChunks.length) return;
+                    const blob = new Blob(recordedChunks, { type: mimeType || 'audio/webm' });
+                    const reader = new FileReader();
+                    reader.onloadend = async function () {
+                      recordedAudioDataUrl = reader.result || '';
+                      const langMeta = window.LOCAL_APP.getLangMeta(window.LOCAL_APP.getLangCode());
+                      const stt = await window.LOCAL_APP.transcribeAudioSarvam(recordedAudioDataUrl, langMeta.speech, blob.type);
+                      if (stt && stt.ok && stt.transcript && summaryInput && !summaryInput.value.trim()) {
+                        summaryInput.value = stt.transcript;
+                      }
+                    };
+                    reader.readAsDataURL(blob);
+                  };
+                  mediaRecorder.start();
+                } catch (_) {}
+                startTimer();
+              })
+              .catch(function () {
+                startTimer();
+              });
+          } else {
+            startTimer();
+          }
+        });
+      }
+
+      kindBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedKind = btn.getAttribute('data-kind');
+          kindBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'kind-btn py-gutter-sm px-gutter-md rounded-lg bg-light-primary text-light-on-primary font-label text-label-md'
+              : 'kind-btn py-gutter-sm px-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low';
+          });
+        });
+      });
+
+      if (form) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (isRecording) stopRecording();
+          const title = (titleInput.value || '').trim() || 'Community Story from Visakhapatnam';
+          const place = (placeInput.value || '').trim() || 'One Town · Kurupam Market';
+          const speaker = (speakerInput && speakerInput.value ? speakerInput.value : '').trim() || 'Community Contributor';
+          const summary = (summaryInput && summaryInput.value ? summaryInput.value : '').trim()
+            || ('Newly recorded community voice linked to ' + place + '.');
+          const topic = (topicSelect && topicSelect.value) || (selectedKind === 'fact' ? 'heritage' : 'oral');
+          const isFact = selectedKind === 'fact';
+          const durText = window.LOCAL_APP.formatTime(recordedDuration);
+          const initials = speaker.split(/\s+/).map(function (w) { return w[0] || ''; }).join('').slice(0, 2).toUpperCase() || 'CV';
+          const finalImage = uploadedImageDataUrl || './assets/images/kurupam-spice-merchant.jpg';
+          const origLang = window.LOCAL_APP.getLangCode();
+
+          submitBtn.disabled = true;
+          submitBtn.querySelector('span').textContent = 'Translating & saving…';
+
+          await window.LOCAL_APP.submitCommunityStory({
+            id: 'community-' + Date.now(),
+            isCommunity: true,
+            originalLang: origLang,
+            recordedAudio: recordedAudioDataUrl || '',
+            title: title,
+            titleTe: title,
+            kind: isFact ? 'verified' : 'oral',
+            category: topic,
+            badgeLabel: isFact ? 'Verified Fact' : 'Oral Tradition',
+            detailBadgeLabel: isFact ? 'Historical Fact · Community' : 'Oral Tradition · Community',
+            badgeIcon: isFact ? 'verified' : 'forum',
+            badgeVariant: isFact ? 'secondary' : 'tertiary',
+            location: place,
+            distanceLabel: place,
+            duration: durText,
+            durationSec: recordedDuration,
+            initialTime: '00:00',
+            initialProgress: 0,
+            langMeta: durText + ' · తెలుగు + EN',
+            audioDialect: 'Original Audio: Community Contribution (EN / తెలుగు)',
+            image: finalImage,
+            fallbackImage: './assets/images/kurupam-spice-merchant.jpg',
+            imageAlt: title + ' at ' + place,
+            summary: summary,
+            shortSummary: summary,
+            speakerInitials: initials,
+            speakerName: speaker,
+            speakerRole: 'Local Contributor · Recorded in Studio',
+            transcriptEn: ['"' + summary + '"'],
+            transcriptTe: ['"' + summary + '"'],
+            noteLabel: isFact ? 'Historical Fact:' : 'Oral Tradition:',
+            noteBody: 'Contributed by ' + speaker + ' via LOCAL Contributor Studio.',
+            routeCtaLabel: 'Explore nearby routes',
+            routeCtaDur: '4h'
+          });
+
+          submitBtn.disabled = false;
+          submitBtn.querySelector('span').textContent = 'Submit for Community Review';
+          submitMsg.removeAttribute('hidden');
+          form.reset();
+          placeInput.value = place;
+          uploadedImageDataUrl = '';
+          recordedAudioDataUrl = '';
+          photoPreviewImg.src = '';
+          photoPreviewWrap.setAttribute('hidden', '');
+          photoPickerLabel.textContent = 'Choose photo from device (JPG, PNG, WebP)';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

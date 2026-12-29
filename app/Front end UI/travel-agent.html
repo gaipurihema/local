@@ -1,0 +1,473 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#973311">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LOCAL">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icons/icon.svg">
+  <title>LOCAL — AI Travel Agent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#973311',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A27',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#1A6A55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A6F2D6',
+        'light-on-secondary-container': '#22715A',
+        'light-tertiary': '#005C7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00769B',
+        'light-on-tertiary-container': '#E1F3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E4DE',
+        'light-surface-container-highest': '#F4DED8',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#3A2D2A',
+        'light-inverse-on-surface': '#FFEDE8',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5E1600',
+        'dark-primary-container': '#B84A27',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#8AD5BA',
+        'dark-on-secondary': '#00382A',
+        'dark-secondary-container': '#025E49',
+        'dark-on-secondary-container': '#8AD5BA',
+        'dark-tertiary': '#7DD1FA',
+        'dark-on-tertiary': '#003547',
+        'dark-tertiary-container': '#00769B',
+        'dark-on-tertiary-container': '#E1F3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F4DED8',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#1B110E',
+        'dark-surface-bright': '#443632',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#332724',
+        'dark-surface-container-highest': '#3F322E',
+        'dark-on-surface': '#F4DED8',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B8',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#F4DED8',
+        'dark-inverse-on-surface': '#3A2D2A',
+        'dark-inverse-primary': '#A53C1A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'section-lg': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'Georgia', 'serif'],
+        'headline': ['"Newsreader"', 'Georgia', 'serif'],
+        'title': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'body': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'label': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/responsive.css">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    nav[aria-label="Primary navigation"] { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+    header.sticky { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+  </style>
+</head>
+<body data-page="agent" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky App Header (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="./index.html" class="font-headline text-headline-md text-light-primary tracking-tight" data-design-text-token="headline-md">LOCAL</a>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
+          <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-md">Visakhapatnam</span>
+        </span>
+      </div>
+
+      <button id="lang-toggle" type="button" aria-label="Switch language between English and Telugu" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">translate</span>
+        <span id="lang-label" data-design-text-token="label-md">EN / తెలుగు</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-32 flex flex-col gap-section">
+
+      <!-- Agent Intro & Time Budget Selector -->
+      <section aria-labelledby="planner-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="planner-heading" class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">
+            AI Travel Agent
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Practical Visakhapatnam routes built from verified heritage, local voices, and real travel distances.
+          </p>
+        </div>
+
+        <!-- Duration Switcher -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Available time</span>
+          <div class="grid grid-cols-3 gap-gutter-sm" role="group" aria-label="Trip duration">
+            <button type="button" data-dur="2h" aria-pressed="false" class="dur-btn py-gutter-sm px-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-md">2 Hours</span>
+            </button>
+            <button type="button" data-dur="4h" aria-pressed="true" class="dur-btn py-gutter-sm px-gutter-md rounded-lg bg-light-primary text-light-on-primary font-label text-label-md">
+              <span data-design-text-token="label-md">4 Hours</span>
+            </button>
+            <button type="button" data-dur="full" aria-pressed="false" class="dur-btn py-gutter-sm px-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-md">Full Day</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Preference Chips (Dynamic) -->
+        <div class="flex items-center gap-gutter-sm flex-wrap">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">account_balance_wallet</span>
+            <span id="route-budget-chip" data-design-text-token="label-md">Under ₹1,200</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">directions_walk</span>
+            <span id="route-transport-chip" data-design-text-token="label-md">Auto + Walk</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Route Summary Banner -->
+      <section aria-label="Route summary" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="route-name" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+            Afternoon Heritage &amp; Coast Loop
+          </h2>
+          <p id="route-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+            3 stops · 11.4 km · 45 min transit
+          </p>
+        </div>
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">route</span>
+        </span>
+      </section>
+
+      <!-- Timed Itinerary Timeline -->
+      <section aria-labelledby="stops-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="stops-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+          Planned Stops
+        </h2>
+
+        <div id="stops-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+    </main>
+
+    <!-- Floating Voice AI Dock Button -->
+    <div class="floating-voice-dock fixed bottom-20 left-1/2 -translate-x-1/2 w-full max-w-md px-page-margin pointer-events-none flex justify-end z-30">
+      <a href="./voice-assistant.html?from=travel-agent.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="pointer-events-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary-container transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+        <span data-design-text-token="label-lg">Ask LOCAL</span>
+      </a>
+    </div>
+
+    <!-- 4-Tab Mobile Bottom Navigation (Shell Parity) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="./index.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Explore</span>
+          </a>
+        </li>
+        <li>
+          <a href="./local-voices.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">record_voice_over</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Voices</span>
+          </a>
+        </li>
+        <li>
+          <a href="./travel-agent.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">route</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Trip Agent</span>
+          </a>
+        </li>
+        <li>
+          <a href="./saved.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Saved</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script>
+    (function () {
+      const durBtns = document.querySelectorAll('.dur-btn');
+      const stopsList = document.getElementById('stops-list');
+      const routeName = document.getElementById('route-name');
+      const routeMeta = document.getElementById('route-meta');
+      const budgetChip = document.getElementById('route-budget-chip');
+      const transportChip = document.getElementById('route-transport-chip');
+      const routes = window.LOCAL_DATA.routes;
+      const baseStops = window.LOCAL_DATA.stops || [];
+
+      function getDynamicStops() {
+        const list = baseStops.slice();
+        const seenLocs = {};
+        list.forEach(function (st) {
+          seenLocs[String(st.title || '').toLowerCase()] = true;
+        });
+        const contributed = window.LOCAL_APP.getContributedStories();
+        contributed.forEach(function (story) {
+          const loc = String(story.location || '').trim();
+          const key = loc.toLowerCase();
+          if (!loc || seenLocs[key]) return;
+          seenLocs[key] = true;
+          list.push({
+            id: 'stop-' + story.id,
+            minDur: story.routeCtaDur || '4h',
+            time: '17:15 – 17:55',
+            title: loc,
+            address: loc,
+            location: loc,
+            transit: 'Calculating distance…',
+            cost: 'Community spot · Free / local spend',
+            verified: story.kind === 'verified',
+            description: story.title + ' — ' + story.summary,
+            storyId: story.id,
+            actionLabel: 'Play Local Voice'
+          });
+        });
+        return list;
+      }
+
+      function renderStopCard(stop, legInfo) {
+        const card = document.createElement('article');
+        card.className = 'stop-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm';
+
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-gutter-sm flex-wrap';
+        const timeEl = document.createElement('span');
+        timeEl.className = 'font-mono text-mono-sm text-light-primary tabular-nums';
+        timeEl.setAttribute('data-design-text-token', 'mono-sm');
+        timeEl.textContent = stop.time;
+        top.appendChild(timeEl);
+
+        const transitText = legInfo
+          ? (legInfo.distanceKm + ' km · ' + legInfo.durationMin + ' min')
+          : stop.transit;
+
+        if (stop.verified) {
+          const badge = document.createElement('span');
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md';
+          badge.innerHTML = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span><span data-design-text-token="label-md">Verified Stop</span>';
+          top.appendChild(badge);
+        } else {
+          const transitTop = document.createElement('span');
+          transitTop.className = 'font-mono text-mono-sm text-light-on-surface-variant tabular-nums';
+          transitTop.setAttribute('data-design-text-token', 'mono-sm');
+          transitTop.textContent = transitText;
+          top.appendChild(transitTop);
+        }
+
+        const h3 = document.createElement('h3');
+        h3.className = 'font-title text-title-md text-light-on-surface';
+        h3.setAttribute('data-design-text-token', 'title-md');
+        h3.textContent = stop.title;
+
+        const desc = document.createElement('p');
+        desc.className = 'font-body text-body-md text-light-on-surface-variant';
+        desc.setAttribute('data-design-text-token', 'body-md');
+        desc.textContent = stop.description;
+
+        card.appendChild(top);
+        card.appendChild(h3);
+        card.appendChild(desc);
+
+        const footer = document.createElement('div');
+        footer.className = 'flex items-center justify-between gap-gutter-sm flex-wrap pt-gutter-xs border-t border-light-outline-variant';
+        const costEl = document.createElement('span');
+        costEl.className = 'font-mono text-mono-sm text-light-on-surface-variant tabular-nums';
+        costEl.setAttribute('data-design-text-token', 'mono-sm');
+        const allStats = window.LOCAL_APP.getCachedReviewStats ? window.LOCAL_APP.getCachedReviewStats() : {};
+        const statKey = stop.storyId || stop.id;
+        const stStat = allStats[statKey];
+        const ratingBit = (stStat && stStat.count) ? ('★ ' + Number(stStat.avgRating).toFixed(1) + ' (' + stStat.count + ') · ') : '';
+        costEl.textContent = ratingBit + (stop.cost || transitText);
+        footer.appendChild(costEl);
+
+        if (stop.storyId) {
+          const link = document.createElement('a');
+          link.href = './story-detail.html?id=' + encodeURIComponent(stop.storyId) + '&from=travel-agent.html';
+          link.className = 'font-label text-label-md text-light-primary hover:underline';
+          link.setAttribute('data-design-text-token', 'label-md');
+          link.textContent = stop.actionLabel || 'Play Local Voice';
+          footer.appendChild(link);
+        }
+        card.appendChild(footer);
+        return card;
+      }
+
+      function renderStops(stopsForDur, legs) {
+        if (!stopsList) return;
+        stopsList.innerHTML = '';
+        stopsForDur.forEach(function (st, idx) {
+          const legInfo = (idx > 0 && Array.isArray(legs) && legs[idx - 1]) ? legs[idx - 1] : null;
+          stopsList.appendChild(renderStopCard(st, legInfo));
+        });
+      }
+
+      function applyDuration(dur) {
+        const key = routes[dur] ? dur : '4h';
+        window.LOCAL_APP.setTripDuration(key);
+        durBtns.forEach(function (b) {
+          const active = b.getAttribute('data-dur') === key;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.className = active
+            ? 'dur-btn py-gutter-sm px-gutter-md rounded-lg bg-light-primary text-light-on-primary font-label text-label-md'
+            : 'dur-btn py-gutter-sm px-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low';
+        });
+
+        const c = routes[key];
+        const stopsForDur = getDynamicStops().filter(function (st) {
+          return c.allow.indexOf(st.minDur) !== -1;
+        });
+
+        routeName.textContent = c.name;
+        routeMeta.textContent = c.meta;
+        if (budgetChip) budgetChip.textContent = c.budget || 'Under ₹1,200';
+        if (transportChip) transportChip.textContent = c.transport || 'Auto + Walk';
+
+        renderStops(stopsForDur, null);
+
+        // Calculate live distance & travel time between all stops (including newly added places)
+        const stopIds = stopsForDur.map(function (st) { return st.id; });
+        window.LOCAL_APP.fetchLiveRoute(key, stopIds, 'DRIVE', stopsForDur).then(function (live) {
+          if (live && live.meta && window.LOCAL_APP.getTripDuration() === key) {
+            routeMeta.textContent = live.meta;
+            if (Array.isArray(live.legs) && live.legs.length) {
+              renderStops(stopsForDur, live.legs);
+            }
+          }
+        });
+      }
+
+      durBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyDuration(btn.getAttribute('data-dur'));
+        });
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const urlDur = params.get('dur');
+      applyDuration(urlDur && routes[urlDur] ? urlDur : window.LOCAL_APP.getTripDuration());
+      document.addEventListener('local:storiesupdated', function () {
+        applyDuration(window.LOCAL_APP.getTripDuration());
+      });
+      document.addEventListener('local:reviewsupdated', function () {
+        applyDuration(window.LOCAL_APP.getTripDuration());
+      });
+    })();
+  </script>
+
+
+</body></html>

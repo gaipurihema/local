@@ -1,0 +1,287 @@
+/*
+ * LOCAL — Device-Adaptive Responsive Proportions
+ * Keeps the exact original design tokens, colors, typography, and mobile UI intact,
+ * while smoothly adapting container width, grids, media scaling, and navigation
+ * proportions across phones, tablets, laptops, and wide desktop screens.
+ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* Safe-area support for notched phones & tablets */
+body[data-page] > div > header.sticky {
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
+}
+
+nav[aria-label="Primary navigation"].fixed {
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+}
+
+.assistant-dock.fixed {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Ensure story images scale cleanly without distortion */
+.story-card img,
+.voice-item img,
+#story-image {
+  display: block;
+}
+
+/* Tablet & Large Landscape Phone (640px – 1023px) */
+@media (min-width: 640px) {
+  body[data-page] > div.max-w-md {
+    max-width: 48rem; /* 768px */
+  }
+
+  nav[aria-label="Primary navigation"].max-w-md,
+  .floating-voice-dock.max-w-md,
+  .assistant-dock.max-w-md {
+    max-width: 48rem;
+  }
+
+  body[data-page] > div > header.sticky,
+  body[data-page] > div > main,
+  .floating-voice-dock.px-page-margin {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  nav[aria-label="Primary navigation"] > ul {
+    max-width: 34rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Explore Home: 2-column grid for Local Voices nearby */
+  body[data-page="home"] main > section[aria-labelledby="local-voices-heading"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  body[data-page="home"] main > section[aria-labelledby="local-voices-heading"] > div {
+    grid-column: 1 / -1;
+  }
+
+  body[data-page="home"] .story-card {
+    height: 100%;
+  }
+
+  body[data-page="home"] .story-card[data-story-id="yarada-lamp"] {
+    grid-column: 1 / -1;
+  }
+
+  body[data-page="home"] .story-card[data-story-id="yarada-lamp"] img {
+    height: 15rem;
+  }
+
+  body[data-page="home"] .story-card footer {
+    margin-top: auto;
+  }
+
+  /* Local Voices Explorer: 2-column story grid */
+  body[data-page="voices"] #voices-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  body[data-page="voices"] .voice-item {
+    height: 100%;
+  }
+
+  body[data-page="voices"] .voice-item footer {
+    margin-top: auto;
+  }
+
+  /* AI Travel Agent: 2-column planned stops */
+  body[data-page="agent"] #stops-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  body[data-page="agent"] .stop-card {
+    height: 100%;
+  }
+
+  /* Saved & Offline: 2-column bookmarked stories */
+  body[data-page="saved"] #saved-stories-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* Story Detail: taller hero photo proportional to tablet width */
+  body[data-page="story"] #story-image {
+    height: 17rem;
+  }
+
+  /* Contributor Studio: balanced centered width */
+  body[data-page="contributor"] > div.max-w-md {
+    max-width: 44rem;
+  }
+}
+
+/* Laptop & Desktop (>= 1024px) */
+@media (min-width: 1024px) {
+  body[data-page] > div.max-w-md {
+    max-width: 72rem; /* 1152px */
+  }
+
+  nav[aria-label="Primary navigation"].max-w-md,
+  .floating-voice-dock.max-w-md {
+    max-width: 72rem;
+  }
+
+  body[data-page] > div > header.sticky,
+  body[data-page] > div > main,
+  .floating-voice-dock.px-page-margin {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  body[data-page] > div > main {
+    padding-top: 1.5rem;
+  }
+
+  .floating-voice-dock.bottom-20 {
+    bottom: 5.5rem;
+  }
+
+  nav[aria-label="Primary navigation"] > ul {
+    max-width: 40rem;
+  }
+
+  /* Explore Home: spacious 3-column story showcase */
+  body[data-page="home"] section[aria-labelledby="voice-ai-heading"] {
+    max-width: 52rem;
+  }
+
+  body[data-page="home"] main > section[aria-labelledby="local-voices-heading"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  body[data-page="home"] .story-card[data-story-id="yarada-lamp"] {
+    grid-column: span 1;
+  }
+
+  body[data-page="home"] .story-card[data-story-id="yarada-lamp"] img {
+    height: 11rem;
+  }
+
+  /* Local Voices Explorer: spacious 2-column grid with taller feature images */
+  body[data-page="voices"] section[aria-labelledby="voices-title"] {
+    max-width: 56rem;
+  }
+
+  body[data-page="voices"] #voices-list {
+    gap: 20px;
+  }
+
+  body[data-page="voices"] .voice-item img.h-36 {
+    height: 12.5rem;
+  }
+
+  /* AI Travel Agent: balanced duration controls + 2-column timeline */
+  body[data-page="agent"] section[aria-labelledby="planner-heading"] > div.flex.flex-col.gap-gutter-sm {
+    max-width: 32rem;
+  }
+
+  body[data-page="agent"] #stops-list {
+    gap: 20px;
+  }
+
+  /* Story Detail: 2-column editorial layout */
+  body[data-page="story"] main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    column-gap: 32px;
+    row-gap: 24px;
+    align-items: start;
+  }
+
+  body[data-page="story"] main > section:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  body[data-page="story"] main > section:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  body[data-page="story"] main > section:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  body[data-page="story"] main > section:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  body[data-page="story"] #story-image {
+    height: 20rem;
+  }
+
+  /* Voice Assistant: comfortable desktop chat width */
+  body[data-page="assistant"] > div.max-w-md,
+  body[data-page="assistant"] .assistant-dock.max-w-md {
+    max-width: 52rem;
+  }
+
+  /* Contributor Studio: 2-column studio layout (recorder left, form right) */
+  body[data-page="contributor"] > div.max-w-md {
+    max-width: 60rem;
+  }
+
+  body[data-page="contributor"] main {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    column-gap: 32px;
+    row-gap: 24px;
+    align-items: start;
+  }
+
+  body[data-page="contributor"] main > section:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+
+  body[data-page="contributor"] main > section:nth-child(2) {
+    grid-column: 1;
+  }
+
+  body[data-page="contributor"] main > form {
+    grid-column: 2;
+  }
+}
+
+/* Wide Desktop (>= 1440px) */
+@media (min-width: 1440px) {
+  body[data-page] > div.max-w-md,
+  nav[aria-label="Primary navigation"].max-w-md,
+  .floating-voice-dock.max-w-md {
+    max-width: 80rem; /* 1280px */
+  }
+
+  body[data-page="assistant"] > div.max-w-md,
+  body[data-page="assistant"] .assistant-dock.max-w-md {
+    max-width: 56rem;
+  }
+
+  body[data-page="contributor"] > div.max-w-md {
+    max-width: 64rem;
+  }
+}

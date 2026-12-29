@@ -1,0 +1,19 @@
+{
+  "name": "LOCAL — Explore Visakhapatnam",
+  "short_name": "LOCAL",
+  "description": "Telugu-English voice AI companion, verified local stories, and practical Visakhapatnam routes.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8F6",
+  "theme_color": "#973311",
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

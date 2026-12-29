@@ -1,0 +1,651 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#973311">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LOCAL">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icons/icon.svg">
+  <title>LOCAL — Telugu-English Voice AI Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#973311',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A27',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#1A6A55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A6F2D6',
+        'light-on-secondary-container': '#22715A',
+        'light-tertiary': '#005C7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00769B',
+        'light-on-tertiary-container': '#E1F3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E4DE',
+        'light-surface-container-highest': '#F4DED8',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#3A2D2A',
+        'light-inverse-on-surface': '#FFEDE8',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5E1600',
+        'dark-primary-container': '#B84A27',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#8AD5BA',
+        'dark-on-secondary': '#00382A',
+        'dark-secondary-container': '#025E49',
+        'dark-on-secondary-container': '#8AD5BA',
+        'dark-tertiary': '#7DD1FA',
+        'dark-on-tertiary': '#003547',
+        'dark-tertiary-container': '#00769B',
+        'dark-on-tertiary-container': '#E1F3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F4DED8',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#1B110E',
+        'dark-surface-bright': '#443632',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#332724',
+        'dark-surface-container-highest': '#3F322E',
+        'dark-on-surface': '#F4DED8',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B8',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#F4DED8',
+        'dark-inverse-on-surface': '#3A2D2A',
+        'dark-inverse-primary': '#A53C1A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'section-lg': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'Georgia', 'serif'],
+        'headline': ['"Newsreader"', 'Georgia', 'serif'],
+        'title': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'body': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'label': ['"Source Sans 3"', '"Noto Sans Telugu"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/responsive.css">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    header.sticky { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+    .assistant-dock { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  </style>
+</head>
+<body data-page="assistant" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Focused Task-Flow Header (No Root Tabs) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a id="back-link" href="./index.html" aria-label="Close Voice AI Assistant" class="inline-flex items-center gap-gutter-xs text-light-on-surface font-label text-label-lg hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">forum</span>
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">LOCAL Chat</h1>
+      </div>
+
+      <button id="assistant-lang-btn" type="button" aria-label="Choose Voice AI language" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-secondary hover:bg-light-surface-container transition-colors" data-design-text-token="mono-sm">
+        తెలుగు + EN
+      </button>
+    </header>
+
+    <!-- Conversation Thread -->
+    <main id="chat-thread" class="flex-1 px-page-margin pt-gutter-lg pb-40 flex flex-col gap-gutter-lg">
+
+      <!-- User Prompt (Telugu-English) -->
+      <div class="self-end max-w-[85%] rounded-lg bg-light-primary text-light-on-primary p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-mono text-mono-sm opacity-90" data-design-text-token="mono-sm">You</span>
+        <p class="font-body text-body-md" data-design-text-token="body-md">
+          &#34;Vizag lo evening 4 hours unte, good local food and craft spots cheppava?&#34;
+        </p>
+      </div>
+
+      <!-- LOCAL Assistant Reply -->
+      <div class="self-start w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="mono-sm">LOCAL Assistant</span>
+          </span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">EN + తెలుగు</span>
+        </div>
+
+        <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+          Start at <strong class="font-medium">Kurupam Market</strong> for historic spice lanes, then head to <strong class="font-medium">RK Beach Road</strong> at 5:30 PM for hot punugulu. Want stop-by-stop timings or a Telugu reply?
+        </p>
+
+        <!-- Embedded Local Voice Snippet -->
+        <div class="rounded-sm bg-light-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">5 PM Punugulu &amp; Chutney</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Personal Account · 01:54</span>
+          </div>
+          <a href="./story-detail.html?id=punugulu-chutney&amp;from=voice-assistant.html" aria-label="Play 5 PM Punugulu story" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm flex-wrap">
+          <a href="./travel-agent.html?dur=4h" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">route</span>
+            <span data-design-text-token="label-md">Open 4-Hr Route</span>
+          </a>
+          <button type="button" data-q="వైజాగ్ లో ₹500 లోపు ట్రిప్ ప్లాన్ చేయి" class="quick-ask inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container">
+            <span data-design-text-token="label-md">తెలుగులో ప్లాన్ చేయి</span>
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Voice & Text Input Dock -->
+    <div class="assistant-dock fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface-container-lowest border-t border-light-outline-variant p-page-margin flex flex-col gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm overflow-x-auto">
+        <button type="button" data-q="Plan my trip under 500 rs" class="quick-ask shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container">
+          <span data-design-text-token="label-md">Plan under ₹500</span>
+        </button>
+        <button type="button" data-q="Trim my plan to 2 hours" class="quick-ask shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container">
+          <span data-design-text-token="label-md">Trim to 2 hrs</span>
+        </button>
+        <button type="button" data-q="Is Yarada lighthouse story verified?" class="quick-ask shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container">
+          <span data-design-text-token="label-md">Yarada fact check</span>
+        </button>
+      </div>
+
+      <form id="assistant-form" class="flex items-center gap-gutter-sm">
+        <input id="assistant-input" type="text" aria-label="Chat with LOCAL in Telugu or English" placeholder="Ask in తెలుగు or English..." class="flex-1 rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+        <button id="assistant-mic-btn" type="button" aria-label="Speak in Telugu or English" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface shrink-0 hover:bg-light-surface-container">
+          <span id="assistant-mic-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+        </button>
+        <button id="assistant-submit-btn" type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary text-light-on-primary shrink-0 hover:bg-light-primary-container">
+          <span id="assistant-submit-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const fromPage = window.LOCAL_APP.sanitizeFrom(params.get('from'), 'index.html');
+      const backLink = document.getElementById('back-link');
+      if (backLink) {
+        backLink.href = './' + fromPage;
+      }
+
+      const langBtn = document.getElementById('assistant-lang-btn');
+      const form = document.getElementById('assistant-form');
+      const input = document.getElementById('assistant-input');
+      const micBtn = document.getElementById('assistant-mic-btn');
+      const micIcon = document.getElementById('assistant-mic-icon');
+      const thread = document.getElementById('chat-thread');
+      let history = window.LOCAL_APP.getChatHistory();
+      let activeSpeakBtn = null;
+
+      function syncLangBadge() {
+        const meta = window.LOCAL_APP.getLangMeta(window.LOCAL_APP.getLangCode());
+        if (langBtn) {
+          langBtn.textContent = meta.code === 'en' ? 'EN / తెలుగు' : meta.short + ' / EN';
+        }
+        if (input && !listening) {
+          input.placeholder = meta.code === 'te'
+            ? 'తెలుగు లేదా ఇంగ్లీష్‌లో అడగండి...'
+            : 'Ask in ' + meta.short + ' or తెలుగు...';
+        }
+      }
+
+      function clearActiveSpeakIcon() {
+        if (activeSpeakBtn) {
+          const ic = activeSpeakBtn.querySelector('.material-symbols-outlined');
+          if (ic) ic.textContent = 'volume_up';
+          activeSpeakBtn = null;
+        }
+      }
+
+      function createPill(href, iconName, label, isExternal, variant) {
+        const a = document.createElement('a');
+        a.href = href;
+        if (isExternal) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+        a.className = variant === 'secondary'
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:opacity-90'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container';
+        const icon = document.createElement('span');
+        icon.className = 'material-symbols-outlined text-body-md';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = iconName;
+        const txt = document.createElement('span');
+        txt.setAttribute('data-design-text-token', 'label-md');
+        txt.textContent = label;
+        a.appendChild(icon);
+        a.appendChild(txt);
+        return a;
+      }
+
+      function renderUserBubble(text, viaVoice) {
+        const userBubble = document.createElement('div');
+        userBubble.className = 'self-end max-w-[85%] rounded-lg bg-light-primary text-light-on-primary p-gutter-md flex flex-col gap-gutter-xs';
+        const label = document.createElement('span');
+        label.className = 'font-mono text-mono-sm opacity-90';
+        label.setAttribute('data-design-text-token', 'mono-sm');
+        label.textContent = viaVoice ? 'You · Voice' : 'You';
+        const p = document.createElement('p');
+        p.className = 'font-body text-body-md';
+        p.setAttribute('data-design-text-token', 'body-md');
+        p.textContent = text;
+        userBubble.appendChild(label);
+        userBubble.appendChild(p);
+        thread.appendChild(userBubble);
+      }
+
+      function renderBotBubble(entry, existingEl) {
+        const botBubble = existingEl || document.createElement('div');
+        botBubble.innerHTML = '';
+        botBubble.className = 'self-start w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md';
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-gutter-sm';
+
+        const brand = document.createElement('span');
+        brand.className = 'inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-primary';
+        brand.innerHTML = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span><span data-design-text-token="mono-sm">LOCAL Assistant</span>';
+
+        const right = document.createElement('div');
+        right.className = 'flex items-center gap-gutter-xs';
+
+        const langTag = document.createElement('span');
+        langTag.className = 'font-mono text-mono-sm text-light-on-surface-variant';
+        langTag.setAttribute('data-design-text-token', 'mono-sm');
+        langTag.textContent = entry.langLabel || 'EN + తెలుగు';
+
+        const speakBtn = document.createElement('button');
+        speakBtn.type = 'button';
+        speakBtn.setAttribute('aria-label', 'Read reply aloud');
+        speakBtn.className = 'text-light-on-surface-variant hover:text-light-primary';
+        speakBtn.innerHTML = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">volume_up</span>';
+        speakBtn.addEventListener('click', function () {
+          if (activeSpeakBtn === speakBtn) {
+            window.LOCAL_APP.stopSpeaking();
+            clearActiveSpeakIcon();
+            return;
+          }
+          clearActiveSpeakIcon();
+          activeSpeakBtn = speakBtn;
+          speakBtn.querySelector('.material-symbols-outlined').textContent = 'stop';
+          window.LOCAL_APP.speakText(entry.reply, entry.speechLang, clearActiveSpeakIcon);
+        });
+
+        right.appendChild(langTag);
+        right.appendChild(speakBtn);
+        header.appendChild(brand);
+        header.appendChild(right);
+
+        const replyP = document.createElement('p');
+        replyP.className = 'font-body text-body-md text-light-on-surface text-pretty';
+        replyP.setAttribute('data-design-text-token', 'body-md');
+        replyP.textContent = entry.reply;
+
+        botBubble.appendChild(header);
+        botBubble.appendChild(replyP);
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-gutter-sm flex-wrap';
+
+        if (entry.localMatches && entry.localMatches.length) {
+          entry.localMatches.forEach(function (lm) {
+            actions.appendChild(createPill(lm.url, 'record_voice_over', lm.badge + ': ' + lm.title, false, 'neutral'));
+          });
+        }
+
+        if (entry.webSources && entry.webSources.length) {
+          entry.webSources.forEach(function (ws) {
+            actions.appendChild(createPill(ws.url, 'verified', 'Web Reference · ' + ws.source + ': ' + ws.title, true, 'secondary'));
+          });
+        }
+
+        if (entry.routeAction && entry.routeAction.href) {
+          actions.appendChild(createPill(entry.routeAction.href, entry.routeAction.icon || 'route', entry.routeAction.label, false, 'secondary'));
+        } else if (entry.linkHref && entry.linkLabel) {
+          actions.appendChild(createPill(entry.linkHref, entry.linkIcon || 'route', entry.linkLabel, false, 'secondary'));
+        }
+
+        if (entry.suggestions && entry.suggestions.length) {
+          entry.suggestions.forEach(function (sug) {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container';
+            const txt = document.createElement('span');
+            txt.setAttribute('data-design-text-token', 'label-md');
+            txt.textContent = sug;
+            chip.appendChild(txt);
+            chip.addEventListener('click', function () {
+              askAndAppend(sug, false);
+            });
+            actions.appendChild(chip);
+          });
+        }
+
+        if (actions.children.length) {
+          botBubble.appendChild(actions);
+        }
+
+        if (!existingEl) {
+          thread.appendChild(botBubble);
+        }
+        return speakBtn;
+      }
+
+      function renderExchange(entry) {
+        renderUserBubble(entry.q, entry.viaVoice);
+        renderBotBubble(entry);
+      }
+
+      async function askAndAppend(text, viaVoice) {
+        const clean = (text || '').trim();
+        if (!clean) return;
+
+        renderUserBubble(clean, viaVoice);
+
+        const loadingEl = document.createElement('div');
+        loadingEl.className = 'self-start w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center gap-gutter-sm text-light-on-surface-variant';
+        loadingEl.innerHTML =
+          '<span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">graphic_eq</span>' +
+          '<span class="font-body text-body-md" data-design-text-token="body-md">Searching local stories &amp; verified facts…</span>';
+        thread.appendChild(loadingEl);
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+
+        const ans = await window.LOCAL_APP.askAgent(clean, {
+          lang: window.LOCAL_APP.getLangCode(),
+          history: history
+        });
+
+        const entry = {
+          q: clean,
+          viaVoice: Boolean(viaVoice),
+          reply: ans.reply,
+          suggestions: ans.suggestions || [],
+          lang: ans.lang,
+          langLabel: ans.langLabel,
+          speechLang: ans.speechLang,
+          localMatches: ans.localMatches || [],
+          webSources: ans.webSources || [],
+          routeAction: ans.routeAction || null,
+          mode: ans.mode || 'grounded'
+        };
+
+        const speakBtn = renderBotBubble(entry, loadingEl);
+        history.push(entry);
+        window.LOCAL_APP.saveChatHistory(history);
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+
+        // Automatically speak reply aloud when user asked via voice
+        if (viaVoice && speakBtn) {
+          clearActiveSpeakIcon();
+          activeSpeakBtn = speakBtn;
+          speakBtn.querySelector('.material-symbols-outlined').textContent = 'stop';
+          window.LOCAL_APP.speakText(entry.reply, entry.speechLang, clearActiveSpeakIcon);
+        }
+      }
+
+      // Restore previous exchanges in this session
+      history.forEach(function (entry) {
+        renderExchange(entry);
+      });
+
+      // Voice input: uses Sarvam AI Saaras STT when SARVAM_API_KEY is configured,
+      // falling back automatically to the browser SpeechRecognition API.
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+      let listening = false;
+      let mediaRecorder = null;
+      let mediaStream = null;
+      let recordedChunks = [];
+      let sarvamEnabled = false;
+
+      window.LOCAL_APP.getStackHealth().then(function (h) {
+        if (h && h.stack && h.stack.voice && h.stack.voice.configured) {
+          sarvamEnabled = true;
+        }
+      });
+
+      function stopSarvamRecording() {
+        listening = false;
+        if (micIcon) micIcon.textContent = 'mic';
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          try { mediaRecorder.stop(); } catch (_) {}
+        }
+        if (mediaStream) {
+          mediaStream.getTracks().forEach(function (t) { t.stop(); });
+          mediaStream = null;
+        }
+      }
+
+      if (langBtn) {
+        window.LOCAL_APP.attachLanguagePopover(langBtn, syncLangBadge);
+      }
+      syncLangBadge();
+      document.addEventListener('local:langchange', syncLangBadge);
+
+      // Handle ?q=... query passed from Home search bar or chips
+      const urlQuery = params.get('q');
+      if (urlQuery) {
+        const lastQ = history.length ? history[history.length - 1].q : '';
+        if (lastQ !== urlQuery) {
+          askAndAppend(urlQuery, false);
+        }
+      }
+
+      document.querySelectorAll('.quick-ask').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          askAndAppend(btn.getAttribute('data-q'), false);
+        });
+      });
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const val = input.value.trim();
+          if (!val) {
+            input.focus();
+            return;
+          }
+          askAndAppend(val, false);
+          input.value = '';
+        });
+      }
+
+      if (micBtn) {
+        micBtn.addEventListener('click', function () {
+          const meta = window.LOCAL_APP.getLangMeta(window.LOCAL_APP.getLangCode());
+          const useSarvam = sarvamEnabled && /^(te|hi|ta|kn|ml|bn|mr|en)$/.test(meta.code) && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+
+          if (useSarvam) {
+            if (listening) {
+              stopSarvamRecording();
+              input.placeholder = 'Transcribing via Sarvam AI…';
+              return;
+            }
+            window.LOCAL_APP.stopSpeaking();
+            clearActiveSpeakIcon();
+            navigator.mediaDevices.getUserMedia({ audio: true })
+              .then(function (stream) {
+                mediaStream = stream;
+                recordedChunks = [];
+                const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
+                mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType: mimeType }) : new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = function (ev) {
+                  if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+                };
+                mediaRecorder.onstop = function () {
+                  const blob = new Blob(recordedChunks, { type: mimeType || 'audio/webm' });
+                  const reader = new FileReader();
+                  reader.onloadend = async function () {
+                    const res = await window.LOCAL_APP.transcribeAudioSarvam(reader.result, meta.speech, blob.type);
+                    syncLangBadge();
+                    if (res && res.ok && res.transcript) {
+                      askAndAppend(res.transcript, true);
+                    } else {
+                      input.placeholder = 'Could not transcribe — try typing or speaking again.';
+                    }
+                  };
+                  reader.readAsDataURL(blob);
+                };
+                listening = true;
+                if (micIcon) micIcon.textContent = 'stop';
+                input.placeholder = 'Listening (' + meta.label + ')… tap to stop';
+                mediaRecorder.start();
+              })
+              .catch(function () {
+                listening = false;
+                if (micIcon) micIcon.textContent = 'mic';
+                syncLangBadge();
+              });
+            return;
+          }
+
+          if (SpeechRecognition) {
+            if (listening && recognition) {
+              recognition.stop();
+              return;
+            }
+            try {
+              window.LOCAL_APP.stopSpeaking();
+              clearActiveSpeakIcon();
+              recognition = new SpeechRecognition();
+              recognition.lang = meta.speech;
+              recognition.interimResults = false;
+              listening = true;
+              if (micIcon) micIcon.textContent = 'stop';
+              input.placeholder = 'Listening in ' + meta.label + '...';
+              recognition.onresult = function (event) {
+                const spoken = event.results[0][0].transcript;
+                if (spoken) askAndAppend(spoken, true);
+              };
+              recognition.onend = function () {
+                listening = false;
+                if (micIcon) micIcon.textContent = 'mic';
+                syncLangBadge();
+              };
+              recognition.onerror = function () {
+                listening = false;
+                if (micIcon) micIcon.textContent = 'mic';
+                syncLangBadge();
+              };
+              recognition.start();
+              return;
+            } catch (_) {}
+          }
+
+          input.focus();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
